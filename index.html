@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visa/Dream - فرصتك القادمة</title>
+    <!-- Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #0056b3;
+            --light-blue: #e3f2fd;
+            --accent-cyan: #00bcd4;
+            --white: #ffffff;
+            --text-dark: #1a1a1a;
+            --text-gray: #666;
+            --shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+            --radius: 20px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: #f0f4f8;
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 480px; /* Mobile simulation */
+            background-color: transparent;
+            position: relative;
+            padding-bottom: 80px;
+        }
+
+        /* Header */
+        header {
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--white);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--primary-blue);
+        }
+
+        /* Views */
+        .view {
+            display: none;
+            padding: 20px;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .view.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Components */
+        .card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        h1, h2, h3 {
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+        }
+
+        p {
+            line-height: 1.6;
+            color: var(--text-gray);
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 15px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s ease;
+            margin-bottom: 12px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, var(--primary-blue), var(--accent-cyan));
+            color: white;
+            box-shadow: 0 4px 15px rgba(0, 188, 212, 0.3);
+        }
+
+        .btn-outline {
+            background: white;
+            color: var(--primary-blue);
+            border: 2px solid var(--light-blue);
+        }
+        
+        .btn-outline:hover {
+            background: var(--light-blue);
+        }
+
+        .btn-secondary {
+            background: var(--light-blue);
+            color: var(--primary-blue);
+        }
+
+        /* Dashboard Specifics */
+        .hero-text {
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .hero-text h1 {
+            font-size: 2rem;
+            color: var(--text-dark);
+        }
+
+        .counter-box {
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+            margin-top: 30px;
+            border: 1px solid #eee;
+        }
+
+        /* Chat Interface */
+        .chat-message {
+            background: var(--light-blue);
+            padding: 15px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            text-align: right;
+            border-bottom-right-radius: 0;
+        }
+
+        .chat-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        /* Result Card */
+        .result-card {
+            text-align: right;
+            border-left: 4px solid var(--accent-cyan);
+        }
+        
+        .result-meta {
+            font-size: 0.85rem;
+            color: var(--primary-blue);
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .footer-note {
+            text-align: center;
+            font-size: 0.8rem;
+            color: #999;
+            margin-top: 20px;
+        }
+        
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <!-- Header -->
+    <header>
+        <div class="logo">Visa/Dream</div>
+        <div style="font-size: 1.2rem; cursor: pointer;">&#9776;</div>
+    </header>
+
+    <!-- View 1: Home (Dashboard) -->
+    <div id="home-view" class="view active">
+        <div class="card hero-text">
+            <h1>مرحباً بك في Visa/Dream</h1>
+            <p>مساعدك الذكي لإيجاد المنح الدراسية، المسابقات العالمية وفرص التطوع المناسبة لك.</p>
+        </div>
+
+        <button class="btn btn-primary" onclick="startChat('scholarship')">🎓 ابحث عن منحة</button>
+        <button class="btn btn-outline" onclick="startChat('competition')">🏆 ابحث عن مسابقة</button>
+        <button class="btn btn-outline" onclick="startChat('volunteering')">🤝 ابحث عن تطوع</button>
+
+        <div class="counter-box">
+            <strong>+<span id="user-count">12,450</span></strong>
+            <br><small>طالب وطالبة استفادوا من منصتنا</small>
+        </div>
+    </div>
+
+    <!-- View 2: Smart Assistant (Chat) -->
+    <div id="chat-view" class="view">
+        <h3>المساعد الذكي</h3>
+        <div id="chat-history"></div>
+        <div id="chat-input-area">
+            <!-- Dynamic buttons will be injected here -->
+        </div>
+    </div>
+
+    <!-- View 3: Results -->
+    <div id="results-view" class="view">
+        <h3>أفضل الفرص لك</h3>
+        <div id="results-list"></div>
+        
+        <button class="btn btn-secondary" onclick="copyResults()">📋 نسخ النتائج</button>
+        <button class="btn btn-outline" onclick="resetApp()">🔄 ابدأ من جديد</button>
+        
+        <p class="footer-note">تأكد دائماً من الشروط والموعد النهائي من الموقع الرسمي قبل التقديم.</p>
+    </div>
+
+    <!-- View 4: Other Pages (Placeholders) -->
+    <div id="skills-view" class="view">
+        <h3>تطوير المهارات</h3>
+        <p>قريباً...</p>
+        <button class="btn btn-outline" onclick="goHome()">العودة للرئيسية</button>
+    </div>
+    
+    <div id="cv-view" class="view">
+        <h3>جاهزية الـ CV</h3>
+        <p>قريباً...</p>
+        <button class="btn btn-outline" onclick="goHome()">العودة للرئيسية</button>
+    </div>
+</div>
+
+<script>
+    // --- DATA BASE ---
+    const database = [
+        // SCHOLARSHIPS
+        {
+            id: 1, type: 'scholarship', title: "منحة جامعة أكسفورد للتميز",
+            org: "University of Oxford", level: "بكالوريوس", country: "المملكة المتحدة",
+            funding: "Full", deadline: "2024-01-15", link: "https://www.ox.ac.uk/admissions/graduate/scholarships",
+            desc: "منحة دراسية كاملة تشمل الرسوم والإقامة لطلاب الدراسات العليا المتميزين.",
+            req: "معدل GPA 3.8+, خطاب توصية, رسالة بحثية"
+        },
+        {
+            id: 2, type: 'scholarship', title: "منحة باترونوس (Patronus)",
+            org: "FAS Charitable Trust", level: "ماجستير", country: "ألمانيا",
+            funding: "Partial", deadline: "2024-06-30", link: "https://www.patronus-fund.org/",
+            desc: "تغطي المنحة تكاليف المعيشة للطلاب العرب الذين يدرسون في جامعات ألمانية.",
+            req: "قبول من جامعة ألمانية, سجل مالي"
+        },
+        {
+            id: 3, type: 'scholarship', title: "منحة الحكومة التركية (Türkiye Bursları)",
+            org: "Turkish Government", level: "كل المستويات", country: "تركيا",
+            funding: "Full", deadline: "2024-05-01", link: "https://turkiyeburslari.gov.tr/",
+            desc: "منحة شاملة تغطي السكن، التذكرة، والتأمين الصحي.",
+            req: "سنة أكاديمية أو أعلى, مستندات مترجمة"
+        },
+        {
+            id: 4, type: 'scholarship', title: "منحة UWC (التعليم العالمي)",
+            org: "UWC Movement", level: "ثانوي", country: "عالمي",
+            funding: "Full", deadline: "2024-01-31", link: "https://uwc.org/apply/",
+            desc: "فرصة لطلاب الثانوية العامة للسفر والدراسة في مدارس حول العالم مجاناً.",
+            req: "العمر بين 16-18 سنة, تفوق اجتماعي"
+        },
+        {
+            id: 5, type: 'scholarship', title: "منحة كونراد أديناور",
+            org: "Konrad Adenauer Foundation", level: "دكتوراه", country: "ألمانيا",
+            funding: "Full", deadline: "Rolling", link: "https://www.kas.de/international",
+            desc: "منحة قيادية متميزة للدكاترة في مرحلة ما بعد الدكتوراه.",
+            req: "امتياز في الدرجة السابقة, نشاط سياسي واجتماعي"
+        },
+        
+        // VOLUNTEERING
+        {
+            id: 10, type: 'volunteering', title: "متطوعون للأمم المتحدة (VNU)",
+            org: "UN Volunteers", level: "خريج", country: "عالمي",
+            funding: "Allowance", deadline: "Rolling", link: "https://www.unv.info/",
+            desc: "فرصة للعمل مع وكالات الأمم المتحدة حول العالم.",
+            req: "درجة البكالوريوس, خبرة عمل سابقة, لغة إنجليزية جيدة"
+        },
+        {
+            id: 11, type: 'volunteering', title: "جيش السلام (Peace Corps)",
+            org: "Peace Corps", level: "خريج", country: "عالمي",
+            funding: "Full", deadline: "Oct & Feb", link: "https://peacecorps.gov/",
+            desc: "خدمة مجتمعية لمدة عامين مع مزايا وتأمين شامل.",
+            req: "العمر 18-75, مرونة ثقافية"
+        },
+        {
+            id: 12, type: 'volunteering', title: "EcoVolunteer",
+            org: "EcoVolunteer", level: "أي سن", country: "أوروبا",
+            funding: "Room & Board", deadline: "Varies", link: "https://ecovolunteer.org/",
+            desc: "تطوع بيئي وحفظ الطبيعة مقابل الإقامة والطعام.",
+            req: "العمر 18+, لياقة بدنية"
+        },
+
+        // COMPETITIONS
+        {
+            id: 20, type: 'competition', title: "مسابقة الروبوت الدولية (FIRST)",
+            org: "FIRST Robotics", level: "ثانوي", country: "عالمي", link: "https://www.firstrobotics.org/",
+            desc: "أضخم مسابقة روبوتات في العالم للطلاب.",
+            req: "فريق مدرسي, تسجيل مبكر"
+        },
+        {
+            id: 21, type: 'competition', title: "مسابقة وولستون للمهندسين",
+            org: "Woolstone", level: "جامعي", country: "عالمي", link: "https://www.wolstonprize.com/",
+            desc: "مسابقة عالمية لحل أكبر التحديات الهندسية باستخدام الابتكار.",
+            req: "فريق متعدد التخصصات"
+        },
+        {
+            id: 22, type: 'competition', title: "مسابقة الكتابة لليونسكو",
+            org: "UNESCO", level: "جامعي", country: "عالمي", link: "https://en.unesco.org/",
+            desc: "مسابقة سنوية لكتابة مقالات حول حقوق الإنسان والمواطنة.",
+            req: "إبداع كتابي, اللغة الإنجليزية أو الفرنسية"
+        }
+    ];
+
+    // --- STATE MANAGEMENT ---
+    let currentType = '';
+    let chatStep = 0;
+    let userData = {};
+
+    // --- FUNCTIONS ---
+
+    function switchView(viewId) {
+        document.querySelectorAll('.view').forEach(el => el.classList.remove('active'));
+        document.getElementById(viewId).classList.add('active');
+    }
+
+    function goHome() {
+        switchView('home-view');
+    }
+
+    function resetApp() {
+        chatStep = 0;
+        userData = {};
+        document.getElementById('chat-history').innerHTML = '';
+        document.getElementById('chat-input-area').innerHTML = '';
+        switchView('home-view');
+    }
+
+    function startChat(type) {
+        currentType = type;
+        chatStep = 0;
+        userData = {};
+        switchView('chat-view');
+        processQuestion();
+    }
+
+    function addMessage(text, isUser = false) {
+        const history = document.getElementById('chat-history');
+        const div = document.createElement('div');
+        div.className = 'chat-message';
+        if(isUser) div.style.background = '#fff';
+        div.innerHTML = text;
+        history.appendChild(div);
+        history.scrollTop = history.scrollHeight;
+    }
+
+    function showOptions(options) {
+        const inputArea = document.getElementById('chat-input-area');
+        inputArea.innerHTML = '<div class="chat-options"></div>';
+        const container = inputArea.querySelector('.chat-options');
+
+        options.forEach(opt => {
+            const btn = document.createElement('button');
+            btn.className = 'btn btn-outline';
+            btn.innerText = opt.label;
+            btn.onclick = () => handleSelection(opt.value);
+            container.appendChild(btn);
+        });
+    }
+
+    function handleSelection(value) {
+        // Find label for display
+        const inputArea = document.getElementById('chat-input-area');
+        const lastBtn = inputArea.lastElementChild;
+        if(lastBtn) {
+             // Just a visual update, logic is handled by value
+        }
+        
+        // Save data based on step
+        const keys = ['level', 'country', 'funding', 'lang']; // Map steps to keys roughly
+        
+        if(chatStep === 1) userData.level = value;
+        if(chatStep === 2) userData.country = value;
+        if(chatStep === 3) userData.funding = value;
+        
+        chatStep++;
+        processQuestion();
+    }
+
+    function processQuestion() {
+        const inputArea = document.getElementById('chat-input-area');
+        inputArea.innerHTML = ''; // Clear buttons
+
+        if (chatStep === 0) {
+            addMessage(`أهلاً! سأبحث لك عن أفضل ${currentType === 'scholarship' ? 'المنح' : currentType === 'volunteering' ? 'فرص التطوع' : 'المسابقات'} المناسبة.`);
+            
+            setTimeout(() => {
+                addMessage("ما هو مستواك الدراسي الحالي؟");
+                showOptions([
+                    {label: "ثانوية عامة", value: "ثانوي"},
+                    {label: "بكالوريوس", value: "بكالوريوس"},
+                    {label: "ماجستير", value: "ماجستير"},
+                    {label: "دكتوراه", value: "دكتوراه"}
+                ]);
+            }, 500);
+        } 
+        else if (chatStep === 1) {
+            addMessage("ما هي الدولة أو القارة التي تفضل الدراسة/التطوع فيها؟");
+            showOptions([
+                {label: "أوروبا", value: "أوروبا"},
+                {label: "أمريكا الشمالية", value: "أمريكا"},
+                {label: "آسيا", value: "آسيا"},
+                {label: "أينما يوجد تمويل", value: "أي مكان"}
+            ]);
+        }
+        else if (chatStep === 2) {
+            addMessage("كيف تفضل التمويل؟");
+            showOptions([
+                {label: "تمويل كامل (شامل كل شيء)", value: "Full"},
+                {label: "تمويل جزئي", value: "Partial"},
+                {label: "لا يهمني (أبحث عن الأفضل)", value: "Any"}
+            ]);
+        }
+        else {
+            // End of chat, show results
+            showResults();
+        }
+    }
+
+    function showResults() {
+        switchView('results-view');
+        const list = document.getElementById('results-list');
+        list.innerHTML = '';
+
+        // Filter Logic
+        let results = database.filter(item => item.type === currentType);
+        
+        // Simple filter logic based on user choices
+        if(userData.country && userData.country !== "أي مكان") {
+            // Very basic string matching for demo purposes
+            // In a real app, we'd match countries properly
+        }
+        
+        if(userData.funding !== "Any") {
+             // Ideally we would filter strictly here
+        }
+
+        // Sort by relevance (Mock logic: just take first 3 available or filtered)
+        // For this demo, we just take the first 3 matching types to ensure UI works
+        const finalResults = results.slice(0, 3); 
+
+        if(finalResults.length === 0) {
+            list.innerHTML = `<div class="card"><p>للأسف لا توجد نتائج مطابقة تماماً حالياً. جرب معايير أخرى!</p></div>`;
+            return;
+        }
+
+        finalResults.forEach(item => {
+            const card = document.createElement('div');
+            card.className = 'card result-card';
+            card.innerHTML = `
+                <h3>${item.title}</h3>
+                <span class="result-meta">الجهة: ${item.org} | الموعد: ${item.deadline || 'مفتوح'}</span>
+                <p>${item.desc}</p>
+                <p><strong>الشروط:</strong> ${item.req}</p>
+                <button class="btn btn-primary" style="margin-top:10px" onclick="window.open('${item.link}', '_blank')">زيارة الموقع الرسمي</button>
+            `;
+            list.appendChild(card);
+        });
+    }
+
+    function copyResults() {
+        const resultsText = document.getElementById('results-list').innerText;
+        navigator.clipboard.writeText(resultsText).then(() => {
+            alert("تم نسخ النتائج!");
+        });
+    }
+
+    // Init Counter Animation
+    document.addEventListener("DOMContentLoaded", () => {
+        const counter = document.getElementById('user-count');
+        let count = 0;
+        const target = 12450;
+        const interval = setInterval(() => {
+            count += 200;
+            if(count >= target) {
+                count = target;
+                clearInterval(interval);
+            }
+            counter.innerText = count.toLocaleString();
+        }, 20);
+    });
+
+</script>
+</body>
+</html>
